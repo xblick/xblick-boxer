@@ -2,8 +2,8 @@
 
 xblick-boxer: Meta's Boxer as a Durchblick vision node (Python 3.12, uv project). OWLv2 finds 2D boxes for text
 prompts (`--labels`), BoxerNet lifts them to oriented 3D boxes from DINOv3 features, depth points and gravity (from
-the camera's pose on `<camera>/tf_static` and `<camera>/tf`). Human documentation: README.md (entry), docs/topics.md, docs/performance.md,
-docs/design.md. Style of all documentation: the core's docs/project/writing-docs.md. Transport-wide
+the camera's pose on `/tf_static` and `/tf`). Human documentation: README.md (entry), docs/topics.md,
+docs/performance.md, docs/design.md. Style of all documentation: the core's docs/project/writing-docs.md. Transport-wide
 traps (Zenoh sessions and routers, CUDA rings, hanging tests): AGENTS.md of the core repository
 (github.com/xblick/xblick).
 
@@ -100,8 +100,8 @@ xblick rerun --spawn                       # viewer
 
 | What | Value |
 | --- | --- |
-| Inputs | `<camera>/color` + `camera_info`, `<camera>/depth` (16UC1 mm or 32FC1 m), `<camera>/tf_static` and `<camera>/tf` |
-| Outputs | `<camera>/boxer/detections_2d`, `<camera>/boxer/boxes_3d` (`vision_msgs`), status `boxer` on `<camera>/diagnostics` |
+| Inputs | `<camera>/color` + `camera_info`, `<camera>/depth` (16UC1 mm or 32FC1 m), `/tf_static` and `/tf` |
+| Outputs | `<camera>/boxer/detections_2d`, `<camera>/boxer/boxes_3d` (`vision_msgs`), status `boxer` on `/diagnostics` |
 | `--features` | image stream `<camera>/boxer/dino`, `16FC384`, 60 x 60 patches, read by xblick-nvblox |
 | `--node` | `boxer` |
 | `--thresh2d` / `--thresh3d` | 0.2 / 0.5 |

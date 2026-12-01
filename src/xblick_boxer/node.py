@@ -9,7 +9,7 @@
 Reads the newest colour frame with its camera_info and, taken with it, the depth frame of its time (the nearest within
 --max-offset-ms, by default 20; 16UC1 mm or 32FC1 m, in the colour camera's geometry: the
 simulation's depth, the Azure Kinect's depth_to_color) and the pose of the frame's camera frame in the world at its
-stamp (Boxer needs the gravity direction, the world's z) from ``<camera>/tf_static`` and ``<camera>/tf``
+stamp (Boxer needs the gravity direction, the world's z) from ``/tf_static`` and ``/tf``
 (xblick.poses.TransformBuffer): a fixed camera's pose (``xblick cam --pose``) holds at every stamp, a moving camera's
 is that of the stamp, else interpolated between the two around it (a robot's camera poses come with its state, at
 their own rate).
@@ -26,7 +26,7 @@ and with --features, while somebody subscribes to it:
 
 each detection with its prompt as class_id and its score; a frame without boxes publishes empty arrays (a reader's
 view clears). A frame whose pose (or, with depth, whose depth) does not come is skipped and counted, never posed as
-the world's origin; the counts go to ``<camera>/diagnostics`` (status ``boxer``) once a second, with the last missing
+the world's origin; the counts go to ``/diagnostics`` (status ``boxer``) once a second, with the last missing
 pose's reason. It processes as fast as Boxer runs, always the newest
 frame, in two stages: OWLv2 on the next frame while BoxerNet works on this one (about 20 ms per frame on an RTX PRO
 6000: README, "Speed").
@@ -65,7 +65,7 @@ def parse_device(text: str) -> str:
 
 
 class WorldPoses:
-    """A camera frame's pose in the world at a stamp, from ``<camera>/tf_static`` and ``<camera>/tf``
+    """A camera frame's pose in the world at a stamp, from ``/tf_static`` and ``/tf``
     (``poses.TransformBuffer``): a fixed camera's and a moving camera's alike."""
 
     def __init__(self, session, camera: str):
@@ -135,8 +135,8 @@ def main(argv=None) -> int:
                              "apart) and the rc_visard's (equal stamps), and pairs no neighbouring frame of a 30 or "
                              "15 Hz depth stream (default: %(default)s); 0: only equal stamps")
     parser.add_argument("--pose-wait-ms", type=float, default=200.0,
-                        help="how long to wait for the camera's pose at a frame's stamp on <camera>/tf_static and "
-                             "<camera>/tf")
+                        help="how long to wait for the camera's pose at a frame's stamp on /tf_static and "
+                             "/tf")
     parser.add_argument("--device", type=parse_device, default="cuda:0",
                         help="the GPU: cuda (GPU 0) or cuda:N; a GPU that cannot be used is an error (default: cuda:0)")
     parser.add_argument("--dino-beside-owl", action="store_true",

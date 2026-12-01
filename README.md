@@ -20,10 +20,10 @@ prompts, so the node needs no fixed class list. Use it when you need the place, 
 | `<camera>/boxer/detections_2d` | `vision_msgs/Detection2DArray` | The 2D boxes of the detector OWLv2, in pixels of the colour image. |
 | `<camera>/boxer/boxes_3d` | `vision_msgs/Detection3DArray` | Boxer's 3D boxes: centre, orientation and size in metres, in the camera frame. |
 | `<camera>/boxer/dino` | image stream, `16FC384` | With `--features`: the DINOv3 features of every frame, 60 x 60 patches. |
-| `<camera>/diagnostics` | `diagnostic_msgs/DiagnosticArray` | The status `boxer`, once a second. |
+| `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | The status `boxer`, once a second. |
 
-The node reads `<camera>/color` with its `camera_info`, `<camera>/depth` and the camera's pose on `<camera>/tf_static`
-(a fixed camera, `xblick cam --pose`) or `<camera>/tf` (a moving one).
+The node reads `<camera>/color` with its `camera_info`, `<camera>/depth` and the camera's pose on `/tf_static`
+(a fixed camera, `xblick cam --pose`) or `/tf` (a moving one).
 Every result has the stamp and the camera frame of its colour frame.
 
 Details: [docs/topics.md](docs/topics.md).

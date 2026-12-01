@@ -8,8 +8,8 @@ This page lists what xblick-boxer reads, what it publishes, and every option of 
 | --- | --- | --- |
 | `<camera>/color` | image stream with `camera_info` | The frames in which OWLv2 looks for the prompts. |
 | `<camera>/depth` | image stream, `16UC1` in mm or `32FC1` in m | The depth, in the geometry of the colour camera. |
-| `<camera>/tf_static` | poses | A fixed camera's pose in the world (`xblick cam --pose`), valid at every stamp. |
-| `<camera>/tf` | poses | A moving camera's pose in the world at the stamp of the frame. |
+| `/tf_static` | poses | A fixed camera's pose in the world (`xblick cam --pose`), valid at every stamp. |
+| `/tf` | poses | A moving camera's pose in the world at the stamp of the frame. |
 
 **Depth.** The depth image must have the geometry of the colour camera. On an Azure Kinect, the stream
 `depth_to_color` has it. `--depth` names the stream.
@@ -44,7 +44,7 @@ A frame without boxes publishes empty arrays. A viewer then removes its boxes.
 | `<camera>/boxer/detections_2d` | `vision_msgs/Detection2DArray` | OWLv2's boxes in pixels of the colour image. `class_id` is the prompt, and `score` is OWLv2's score. |
 | `<camera>/boxer/boxes_3d` | `vision_msgs/Detection3DArray` | Boxer's boxes. The centre and the orientation are in the camera frame with OpenCV axes. The orientation gives the axes of the box, and the size is in metres along these axes. `score` is the mean of OWLv2's and BoxerNet's scores. |
 | `<camera>/boxer/dino` | image stream, `16FC384` | BoxerNet's DINOv3 features, see below. |
-| `<camera>/diagnostics` | `diagnostic_msgs/DiagnosticArray` | The status `boxer`, once a second. |
+| `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | The status `boxer`, once a second. |
 
 ### The features
 

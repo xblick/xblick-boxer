@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (prepared, not released)
+
+### Changed
+
+- Durchblick 0.6 (`xblick>=0.6,<0.7`): every topic is in the format of ROS 2 Lyrical on `rmw_zenoh`, and a node of
+  0.6 exchanges no data with programs of 0.5. The status goes to ROS's `/diagnostics` with the camera as its
+  `hardware_id` (was `<camera>/diagnostics`). Options and stream names stay.
+- The camera's pose comes from ROS's global `/tf_static` and `/tf` (were `<camera>/tf_static`, `<camera>/tf`).
+
 ## 0.2.7 (2026-11-18)
 
 The Durchblick core 0.5.14.
