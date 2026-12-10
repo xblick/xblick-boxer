@@ -618,6 +618,7 @@ dependencies = [
     { name = "rich" },
     { name = "textual" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/65/e3/2d9f5ffed3fc4d8e92716ad112dad012269c7113a19ae573d33ebc3a0c7b/xblick-0.6.0.tar.gz", hash = "sha256:76fd4316041e879ec5c576753b894eddf2865066af003df43d7ad5e661705e5c", size = 1472038, upload-time = "2026-12-10T12:38:07.146Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d8/c8/35e0e35434ac82c8a27e92695fcec330c0ba491437ded95c8c873a74d813/xblick-0.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a1aafa8661d61488e17af6de5a87d72318cf9132709907213428f197685ae17d", size = 829452, upload-time = "2026-12-10T12:38:03.605Z" },
 ]
